@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shreyash Bhor, portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Shreyash Bhor, showing projects in quantum machine learning, security and full-stack AI. It has a particle name that reacts to the pointer, stacking project cards on scroll, and sections for experience, skills and contact.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#f3eee2;--soft:#bdb6a6;--accent:#c5a35a;--line:#3a3223;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:19px/1.6 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:0}
+h2{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:2rem}
+a{color:inherit}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{width:min(1060px,100% - 2.5rem);margin:auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1.2rem 0;font-weight:600}
+nav div{display:flex;gap:1.4rem}nav a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s}nav a:hover{background-size:100% 2px}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{position:absolute;opacity:0;pointer-events:none}
+canvas{width:100%;height:clamp(200px,38vw,380px);display:block;touch-action:pan-y}
+.hero p{font-size:clamp(1.15rem,2.4vw,1.5rem);max-width:36ch;color:var(--soft)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{padding:.8rem 1.5rem;border:1px solid var(--accent);border-radius:2px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--bg);transform:translateY(-4px)}
+section{padding:6rem 0}
+.card{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--t));margin-bottom:14vh;background:#0c0b09;border:1px solid var(--accent);border-radius:4px;padding:clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;min-height:400px;transform-origin:50% 0;box-shadow:0 -10px 40px #000}
+.card h3{color:var(--accent);font-size:clamp(2rem,4.5vw,3.3rem);margin-bottom:1rem}
+.card .tech{margin-top:1.2rem;font-weight:600;opacity:.85;font-size:.95rem}
+.card a{display:inline-block;margin:1.2rem 1.2rem 0 0;font-weight:600;text-underline-offset:5px}
+.card a:focus-visible{outline-color:var(--ink)}
+ol{list-style:none;align-self:center;display:grid;gap:.7rem}
+li{border:1px solid var(--line);border-radius:2px;padding:.7rem 1rem;font-weight:600;transition:background .35s,color .35s,transform .35s;transition-delay:calc(var(--i)*.15s)}
+.card:hover li,.card.on li{background:var(--accent);border-color:var(--accent);color:#000;transform:translateX(calc(var(--i)*12px - 12px))}
+.rv{transition:opacity .7s,transform .7s}.js .rv:not(.in){opacity:0;transform:translateY(40px)}
+.tl{border-left:3px solid var(--line);padding-left:1.8rem;display:grid;gap:2.8rem;position:relative}
+.tl:before{content:"";position:absolute;left:-3px;top:0;width:3px;height:calc(var(--p,0)*100%);background:var(--accent)}
+.tl h3{font-size:1.6rem;margin-bottom:.4rem}.tl p{max-width:65ch;color:var(--soft)}.tl b{color:var(--accent)}
+.skills{display:flex;flex-wrap:wrap;gap:.7rem}
+.skills span{font:700 clamp(1.1rem,2.6vw,1.8rem) 'Cormorant Garamond',Georgia,serif;padding:.4rem 1.1rem;border:2px solid var(--line);border-radius:2px;transition:.25s;cursor:default}
+.skills span:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);transform:scale(1.12)}
+footer{padding:6rem 0 3rem}footer h2{font-size:clamp(2.6rem,9vw,7rem)}
+@media (max-width:760px),(max-height:620px){.card{position:static;grid-template-columns:1fr;margin-bottom:1.5rem;min-height:0}.card:hover li,.card.on li{transform:none}section{padding:4rem 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.card{position:static;margin-bottom:1.5rem}}
+h2,.card h3,footer h2{font-family:Cinzel,Georgia,serif;font-weight:600}
+h2{font-size:clamp(1.9rem,5vw,3.3rem);background:linear-gradient(100deg,#8c6d2c 30%,#fff1c4 50%,#8c6d2c 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+section>h2:after{content:"❦";display:block;font-size:1.6rem;color:var(--accent);margin-top:.6rem}
+@keyframes shine{to{background-position:-250% 0}}
+.card h3{font-size:clamp(1.7rem,3.8vw,2.7rem)}
+.card{background:radial-gradient(500px circle at var(--mx,80%) var(--my,0%),#c5a35a2e,transparent 60%),#0c0b09}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #c5a35a55;pointer-events:none}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero{position:relative;text-align:center;align-items:center}.hero canvas{position:relative}
+.orn{position:absolute;top:50%;left:50%;width:min(680px,94vw);aspect-ratio:1;translate:-50% -50%;opacity:.3;pointer-events:none;fill:none;stroke:var(--accent);animation:spin 90s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){h2,.orn{animation:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header class="w">
+<nav><span>Shreyash Bhor</span><div><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+<div class="hero">
+<h1>Shreyash Bhor</h1>
+<svg class="orn" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="184" stroke-width="8" stroke-dasharray="1 11"/><circle cx="200" cy="200" r="150" stroke-dasharray="90 12"/><ellipse cx="200" cy="200" rx="184" ry="66"/><ellipse cx="200" cy="200" rx="66" ry="184"/></svg>
+<canvas id="name" aria-hidden="true"></canvas>
+<p>IT undergraduate at VJTI Mumbai, building with AI, security and quantum machine learning.</p>
+<div class="btns"><a class="btn" href="#work">See my projects</a><a class="btn" href="https://github.com/shreyash-2006" target="_blank" rel="noopener">Visit my GitHub</a></div>
+</div>
+</header>
+<main>
+<section class="w" id="work">
+<h2>Things I’ve built</h2>
+
+<article class="card" style="--t:20px"><div>
+<h3>CodeGuard</h3><p>A CPU-only engine that detects 9 categories of malicious code, combining rules, AST analysis, deobfuscation and a calibrated classifier. No external LLM calls. It won 1st place at the Cognition hackathon.</p>
+<p class="tech">Python, FastAPI, Scikit-learn, TF-IDF, SQLGlot</p>
+<a href="https://codeguard-bdmu.onrender.com/ui/" target="_blank" rel="noopener">Try the live dashboard</a></div>
+<ol><li style="--i:1">Submit code</li><li style="--i:2">Deobfuscate and parse</li><li style="--i:3">Rules plus ML classifier</li><li style="--i:4">Verdict and risky lines</li></ol></article>
+
+<article class="card" style="--t:36px"><div>
+<h3>TIDE Registry</h3><p>Living blue carbon credits for mangroves. Satellite imagery, IoT sensors and community reports keep each credit tied to the ecosystem’s health, and trading freezes when it degrades.</p>
+<p class="tech">Python, FastAPI, Scikit-learn, Solidity (ERC-1155), GeoPandas</p></div>
+<ol><li style="--i:1">Sentinel-2 imagery</li><li style="--i:2">Sensors and community</li><li style="--i:3">Carbon and anomaly models</li><li style="--i:4">Living credit on chain</li></ol></article>
+
+<article class="card" style="--t:52px"><div>
+<h3>Q-MIGRATE</h3><p>A post-quantum migration planner for banking infrastructure. It ranks cryptographic risk, schedules a rollout and validates it with real TLS handshakes in a sandbox. A hackathon prototype.</p>
+<p class="tech">FastAPI, React, TypeScript, OR-Tools, OpenSSL, ML-DSA-65</p></div>
+<ol><li style="--i:1">Map dependencies</li><li style="--i:2">Score quantum risk</li><li style="--i:3">Plan phases with CP-SAT</li><li style="--i:4">Validate or roll back</li></ol></article>
+
+<article class="card" style="--t:68px"><div>
+<h3>BolKhata</h3><p>A voice-driven credit ledger for Kirana shop owners in Hindi, Marathi, Gujarati and English. Speak an entry, ask who owes what, and send reminders in your own cloned voice.</p>
+<p class="tech">FastAPI, SQLModel, React, Tailwind, Gnani Vachana AI, Gemini</p></div>
+<ol><li style="--i:1">“Sharma ji took ₹450 of goods”</li><li style="--i:2">Speech to text</li><li style="--i:3">Tap to confirm</li><li style="--i:4">Ledger updated</li></ol></article>
+
+<article class="card" style="--t:84px"><div>
+<h3>Schrödinger’s Verdict</h3><p>Comparative research on classical, KAN and quantum models, including breast cancer classification on the Wisconsin dataset and a fraud detection mini project.</p>
+<p class="tech">Qiskit, PennyLane, PyTorch, PyKAN, XGBoost</p></div>
+<ol><li style="--i:1">Classical baselines</li><li style="--i:2">KAN models</li><li style="--i:3">VQC and QSVC</li><li style="--i:4">Exploring QKAN</li></ol></article>
+
+<article class="card" style="--t:100px"><div>
+<h3>ResumeAI</h3><p>A resume shortlister that scores a resume from 0 to 100 against 7 job profiles, shows matched and missing skills, and suggests improvements.</p>
+<p class="tech">Python, Flask, TF-IDF, HTML, CSS, JavaScript</p></div>
+<ol><li style="--i:1">Drop a PDF or DOCX</li><li style="--i:2">Match skills</li><li style="--i:3">Score relevance</li><li style="--i:4">Get improvement tips</li></ol></article>
+</section>
+
+<section class="w" id="journey">
+<h2>The journey so far</h2>
+<div class="tl">
+<div class="rv"><h3>Project mentee, ProjectX</h3><p><b>July 2026 to present.</b> Researching quantum machine learning for breast cancer classification, benchmarking classical models against variational quantum classifiers and exploring QKAN.</p></div>
+<div class="rv"><h3>1st place, Cognition Hackathon</h3><p><b>2026.</b> Topped 100 participants at the Technovanza x Cognext.ai hackathon with CodeGuard.</p></div>
+<div class="rv"><h3>Department coordinator, Technovanza</h3><p><b>Feb to Mar 2026.</b> Built a VRC bot for the House Cup and tested wireless bots for competitions.</p></div>
+<div class="rv"><h3>B.Tech in Information Technology, VJTI</h3><p><b>2025 to 2029.</b> Coursework includes data structures, algorithms, quantum computing, AI and operating systems.</p></div>
+<div class="rv"><h3>Army Public School, Dighi</h3><p><b>2019 to 2025.</b> SSC 96.8%, HSC 96.2%. As head boy, led the student council and a team of 30+ members.</p></div>
+</div>
+</section>
+
+<section class="w"><h2>My toolkit</h2>
+<div class="skills rv" id="sk">Python,Java,C++,JavaScript,SQL,HTML/CSS,FastAPI,Scikit-learn,PyTorch,Qiskit,PennyLane,Docker,Git,Linux,Google Cloud,Blockchain,GIS</div>
+</section>
+</main>
+<footer class="w" id="contact">
+<h2 class="rv">Let’s build something.</h2>
+<div class="btns"><a class="btn" href="mailto:shreyashbhor@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/shreyash-bhor" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn" href="https://github.com/shreyash-2006" target="_blank" rel="noopener">Visit my GitHub</a></div>
+</footer>
+<script>
+const d=document,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+d.documentElement.classList.add('js');
+sk.innerHTML=sk.textContent.split(',').map(s=>`<span>${s}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add(e.target.matches('.card')?'on':'in')}),{threshold:.15});
+d.querySelectorAll('.rv,.card').forEach(e=>io.observe(e));
+
+const cards=[...d.querySelectorAll('.card')],tl=d.querySelector('.tl');
+function scroll(){
+ const max=d.documentElement.scrollHeight-innerHeight;
+ bar.style.transform=`scaleX(${scrollY/max})`;
+ const r=tl.getBoundingClientRect();
+ tl.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height)));
+ cards.forEach((c,i)=>{
+  const n=cards[i+1];let s=1;
+  if(n&&!calm&&getComputedStyle(c).position==='sticky'){
+   const gap=n.getBoundingClientRect().top-c.getBoundingClientRect().top;
+   s=1-.07*Math.min(1,Math.max(0,1-gap/c.offsetHeight));
+  }
+  c.style.transform=`scale(${s})`;
+ });
+}
+addEventListener('scroll',scroll,{passive:true});scroll();
+
+/* name made of particles: scattered at first, settles into place, flees the pointer */
+const cv=document.getElementById('name'),x=cv.getContext('2d');let P=[],W,H,m={x:-999,y:-999};
+function build(){
+ const r=cv.getBoundingClientRect();W=cv.width=r.width|0;H=cv.height=r.height|0;
+ const two=W<650,words=two?['Shreyash','Bhor']:['Shreyash Bhor'];
+ const font=s=>`700 ${s}px 'Cinzel Decorative',Georgia,serif`;
+ x.font=font(100);
+ const size=Math.min(100*W*.96/x.measureText(words[0]).width,H/words.length*.9);
+ x.font=font(size);x.textBaseline='middle';x.fillStyle='#000';x.clearRect(0,0,W,H);
+ words.forEach((t,i)=>x.fillText(t,(W-x.measureText(t).width)/2,H/2+(i-(words.length-1)/2)*size));
+ const px=x.getImageData(0,0,W,H).data,step=3;P=[];
+ for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step)if(px[(j*W+i)*4+3]>128)
+  P.push({hx:i,hy:j,x:calm?i:Math.random()*W,y:calm?j:Math.random()*H,vx:0,vy:0,s:2.2});
+}
+function draw(t=0){
+ x.clearRect(0,0,W,H);
+ for(const p of P){
+  const dx=p.x-m.x,dy=p.y-m.y,q=Math.hypot(dx,dy);
+  if(q<80&&!calm){p.vx+=dx/(q+1)*2;p.vy+=dy/(q+1)*2}
+  p.vx=(p.vx+(p.hx-p.x)*.02)*.86;p.vy=(p.vy+(p.hy-p.y)*.02)*.86;
+  p.x+=p.vx;p.y+=p.vy;
+  const g=calm?0:Math.max(0,1-Math.abs(p.hx+p.hy*.6-(t*.3)%(W*2))/90);
+  x.fillStyle=`hsl(43 ${55+g*40}% ${58+g*30}%)`;
+  x.fillRect(p.x,p.y,p.s,p.s);
+ }
+ requestAnimationFrame(draw);
+}
+cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.onpointerleave=cv.onpointerup=cv.onpointercancel=()=>m={x:-999,y:-999};
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;build()}});
+d.fonts.load("700 100px 'Cinzel Decorative'").catch(()=>{}).then(()=>{build();draw()});
+
+/* drifting gold dust */
+const du=document.getElementById('dust'),y=du.getContext('2d');
+const D=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.0004+.0001}));
+function dust(t=0){
+ if(du.width!==innerWidth||du.height!==innerHeight){du.width=innerWidth;du.height=innerHeight}
+ y.clearRect(0,0,du.width,du.height);
+ for(const p of D){if(!calm)p.y=(p.y-p.v+1)%1;y.fillStyle=`rgba(214,180,100,${.25+.35*Math.abs(Math.sin(t/900+p.x*20))})`;y.beginPath();y.arc(p.x*du.width,p.y*du.height,p.r,0,7);y.fill()}
+ if(!calm)requestAnimationFrame(dust);
+}
+dust();
+cards.forEach(c=>c.onpointermove=e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')});
+</script>
+</body>
+</html>
